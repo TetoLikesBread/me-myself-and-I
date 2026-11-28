@@ -553,11 +553,12 @@ function beep(freq, type, seconds, volume) {
 }
 
 // AUDIO FILES
+// AUDIO FILES - LOAD ONLY WHEN NEEDED
 var screamAudio = new Audio("66.mp3");
 var slashAudio = new Audio("undertale-slash.mp3");
 
-screamAudio.preload = "auto";
-slashAudio.preload = "auto";
+screamAudio.preload = "none";
+slashAudio.preload = "none";
 
 // REUSABLE AUDIO FUNCTION
 function playSound(sound) {
@@ -593,7 +594,7 @@ var myHearts, deHearts, waitingForHit;
 var bgMusic = new Audio("13.mp3");
 bgMusic.loop = true;
 bgMusic.volume = 0.3;
-bgMusic.preload = "auto";
+bgMusic.preload = "none";
 
 var moves = ["🪨", "📜", "✂️"];
 var names = ["Stone", "Scroll", "Blade"];
