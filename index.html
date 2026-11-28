@@ -553,12 +553,23 @@ function beep(freq, type, seconds, volume) {
 }
 
 // AUDIO FILES
-// AUDIO FILES - LOAD ONLY WHEN NEEDED
 var screamAudio = new Audio("66.mp3");
-var slashAudio = new Audio("undertale-slash.mp3");
-
 screamAudio.preload = "none";
-slashAudio.preload = "none";
+
+// ----- SLASH AUDIO POOL -----
+
+var slashPool = [];
+var slashPoolSize = 8;
+var slashNext = 0;
+
+for (var i = 0; i < slashPoolSize; i++) {
+    var sound = new Audio("undertale-slash.mp3");
+
+    sound.preload = "auto";
+    sound.volume = 1;
+
+    slashPool.push(sound);
+}
 
 // REUSABLE AUDIO FUNCTION
 function playSound(sound) {
@@ -583,8 +594,21 @@ function screamSound() {
     }, 1000);
 }
 
+// IMPROVED SLASH SOUND
 function slashSound() {
-    playSound(slashAudio);
+    var sound = slashPool[slashNext];
+
+    slashNext = (slashNext + 1) % slashPoolSize;
+
+    sound.currentTime = 0;
+
+    var playback = sound.play();
+
+    if (playback !== undefined) {
+        playback.catch(function(error) {
+            console.log("Slash sound error:", error);
+        });
+    }
 }
 
 // ----- GAME -----
